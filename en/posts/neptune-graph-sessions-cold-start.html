@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to measure cold-start latency in Neptune Graph Sessions — Adeptus Teamleadus</title>
+  <meta name="description" content="According to AWS, a stopped Neptune graph session resumes in under 20 seconds. The first query still needs time to build the on-call engineer&#x27;s dependency map.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="canonical" href="https://teamleadus.com/en/posts/neptune-graph-sessions-cold-start.html">
+  <link rel="alternate" hreflang="ru" href="https://teamleadus.com/ru/posts/neptune-graph-sessions-cold-start.html">
+  <link rel="alternate" hreflang="en" href="https://teamleadus.com/en/posts/neptune-graph-sessions-cold-start.html">
+  <link rel="alternate" hreflang="x-default" href="https://teamleadus.com/en/posts/neptune-graph-sessions-cold-start.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Adeptus Teamleadus">
+  <meta property="og:title" content="How to measure cold-start latency in Neptune Graph Sessions — Adeptus Teamleadus">
+  <meta property="og:description" content="According to AWS, a stopped Neptune graph session resumes in under 20 seconds. The first query still needs time to build the on-call engineer&#x27;s dependency map.">
+  <meta property="og:url" content="https://teamleadus.com/en/posts/neptune-graph-sessions-cold-start.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:image" content="https://teamleadus.com/assets/og.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="538">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://teamleadus.com/en/posts/neptune-graph-sessions-cold-start.html"},"headline":"How to measure cold-start latency in Neptune Graph Sessions","description":"According to AWS, a stopped Neptune graph session resumes in under 20 seconds. The first query still needs time to build the on-call engineer's dependency map.","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"en","image":["https://teamleadus.com/assets/og.jpg"],"author":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}},"publisher":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg class="emblem" width="52" height="28" viewBox="0 0 120 64" role="img" aria-label="Emblem: winged gear" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+  <circle cx="60" cy="34" r="14"/>
+  <circle cx="60" cy="34" r="5" fill="currentColor" stroke="none"/>
+  <line x1="75" y1="34" x2="80" y2="34"/><line x1="45" y1="34" x2="40" y2="34"/>
+  <line x1="60" y1="19" x2="60" y2="14"/><line x1="60" y1="49" x2="60" y2="54"/>
+  <line x1="70.6" y1="23.4" x2="74.1" y2="19.9"/><line x1="49.4" y1="44.6" x2="45.9" y2="48.1"/>
+  <line x1="49.4" y1="23.4" x2="45.9" y2="19.9"/><line x1="70.6" y1="44.6" x2="74.1" y2="48.1"/>
+  <path d="M42 30 C 32 26, 24 18, 18 6"/>
+  <path d="M41 36 C 30 34, 20 28, 8 16"/>
+  <path d="M43 42 C 32 42, 22 40, 10 30"/>
+  <path d="M78 30 C 88 26, 96 18, 102 6"/>
+  <path d="M79 36 C 90 34, 100 28, 112 16"/>
+  <path d="M77 42 C 88 42, 98 40, 110 30"/>
+</svg><span>Adeptus Teamleadus</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html#news">Herald</a>
+      <a href="../index.html#posts">Analyses</a>
+      <a href="../ordo.html">The Ordo</a>
+      <a href="../founder.html">The Founder</a>
+      <a href="../index.html#social">Channels</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Language"><a href="../../ru/posts/neptune-graph-sessions-cold-start.html" hreflang="ru" lang="ru" onclick="try{localStorage.lang='ru'}catch(e){}">RU</a><span class="sep">|</span><span class="active">EN</span></nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="crumb" href="../index.html#posts">← Back to the codex</a>
+  <article>
+    <h1>How to measure cold-start latency in Neptune Graph Sessions</h1>
+    <p class="meta"><time datetime="2026-12-03">December 3, 2026</time> · analysis</p>
+    <p class="primarch-plaque"><a href="../ordo.html#aedifex">Maintained by Primarch Aedifex, Magister of Architecture</a></p>
+    <div class="post-body">
+  <p>According to AWS, a stopped Neptune graph session resumes in under 20 seconds. The first query still needs time to build the on-call engineer's dependency map.</p>
+  <p>Say an on-call engineer has five seconds to open a map of the services that depend on a database. Refreshing the page at noon might meet that target every time. Try opening it on Monday morning, when nobody has touched that tenant's graph since Friday.</p>
+  <p>AWS introduced Graph Sessions for Neptune Analytics on November 27. With a graph per tenant, each session stops after 15 minutes without traffic to that graph. Compute charges end when it stops. AWS retains the data and bills for at least 1 GB of storage per session, running or stopped. Keep 100 graphs smaller than 1 GB each for a full month and the storage bill comes to 100 times your region's price per GB-month.</p>
+  <p>A query can wake a stopped session if the caller has <code>neptune-graph:StartGraph</code> alongside its query permissions and the account has room under its active-session quota. AWS puts the resume time at under 20 seconds. Then the engine has to run the query.</p>
+  <p>I'd pull several weeks of request logs before choosing a graph type. A tenant sending a request every ten minutes around the clock keeps compute running. For a weekly export that can absorb the startup delay, the graph stops after the first 15 idle minutes. Only storage accrues until the next export.</p>
+  <p>For the on-call dashboard, let a test graph reach <code>Stopped</code>. Use the application role to send the query that builds the map. Time the call at the client through to the result, then run it again immediately. Repeat the pair across several cold starts. If only the warm requests meet the five-second target, I'd try the same dashboard on a provisioned graph.</p>
+  <p>📎 <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-neptune-graph-sessions-generally-available/">AWS announcement</a> · <a href="https://docs.aws.amazon.com/neptune-analytics/latest/userguide/graph-sessions.html">Session lifecycle and billing</a> · <a href="https://docs.aws.amazon.com/neptune-analytics/latest/userguide/managing-sessions-auto-stop-start.html">Automatic start requirements</a></p>
+    </div>
+    <p class="sources"><span class="label">Sources</span><span class="mono">https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-neptune-graph-sessions-generally-available/, https://docs.aws.amazon.com/neptune-analytics/latest/userguide/graph-sessions.html, https://docs.aws.amazon.com/neptune-analytics/latest/userguide/managing-sessions-auto-stop-start.html</span></p>
+  </article>
+  <nav class="post-nav" aria-label="Adjacent analyses"><a href="leaddev-ai-team-agreements.html" rel="prev">← How to talk about AI use in an engineering one-on-one</a><a href="github-actions-pull-request-target-policy.html" rel="next">Why GitHub Actions blocked a pull_request_target workflow →</a></nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Adeptus Teamleadus · an independent publication on engineering leadership</span>
+    <span><a href="https://t.me/adeptysteamleadus" rel="noopener">Telegram</a> · <a href="../index.html">teamleadus.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

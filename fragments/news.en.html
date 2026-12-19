@@ -1,0 +1,30 @@
+      <li>
+        <time datetime="2026-12-11">December 11, 2026</time>
+        <h3>GitHub revises Copilot review and cloud agent counts</h3>
+        <p>Reports dated December 10 onward count each Copilot code review once. Running a review no longer counts as using the cloud agent. GitHub left earlier reports as they were, so a rolling total can fall even if the team runs just as many reviews. <a href="https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/">Full analysis →</a></p>
+      </li>
+      <li>
+        <time datetime="2026-12-11">December 11, 2026</time>
+        <h3>Meta PSIVal tests which tasks agents can repeat five times</h3>
+        <p>Meta ran Muse Wonder Full (max) five times on each of 37 simulated scenarios in PSIVal. The model succeeded at least once on 51.4% of scenarios. On just 5.4% it succeeded every time. Across all 185 runs, 27.6% passed. <a href="https://research.meta.ai/blog/psival">Full analysis →</a></p>
+      </li>
+      <li>
+        <time datetime="2026-12-08">December 8, 2026</time>
+        <h3>Python 3.15.3 keeps the UTF-8 flag on ZIP append</h3>
+        <p>Appending a file with Python’s zipfile module could clear the UTF-8 flag on an existing entry with an ASCII name. A recipient’s ZIP reader could then display the entry comment in the wrong encoding. Python 3.15.3 preserves the flag when rewriting the archive directory. <a href="https://raw.githubusercontent.com/python/cpython/v3.15.3/Misc/NEWS.d/3.15.3.rst">Full analysis →</a></p>
+      </li>
+      <li>
+        <time datetime="2026-12-04">December 4, 2026</time>
+        <h3>Cloudflare AI Gateway ties model access policies to budgets</h3>
+        <p>A request can count against both an engineer's personal cap and the team's monthly AI budget. If either runs out, the gateway returns a 429 on an otherwise allowed request to the provider. The dashboard's Test policies tool includes staged rules and shows whether a caller can access the model. It ignores spending already recorded against a cap. <a href="https://developers.cloudflare.com/changelog/post/2026-12-04-policies/">Full analysis →</a></p>
+      </li>
+      <li>
+        <time datetime="2026-12-02">December 2, 2026</time>
+        <h3>GitHub Actions now blocks some pull_request_target workflows</h3>
+        <p>On December 2, GitHub began blocking <code>pull_request_target</code> in public repositories where the default Actions rule had been in Evaluate mode. If your own event policy covers a workflow, check whether it explicitly allows the event. Repository admins can find blocked runs in Policy insights. <a href="https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/">Full analysis →</a></p>
+      </li>
+      <li>
+        <time datetime="2026-11-30">November 30, 2026</time>
+        <h3>Amazon EBS adds Multi-AZ replication for gp3 and io2</h3>
+        <p>Amazon EBS Multi-AZ gives gp3 and io2 volumes a standby replica in a second Availability Zone within the same Region. During synchronous replication, EBS acknowledges a write after both replicas store it. The operator initiates failover, and EBS checks that the standby is ready when it receives the request. <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes/">Full analysis →</a></p>
+      </li>
