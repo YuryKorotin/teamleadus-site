@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сколько политик доверия нужно GitHub App для общего workflow — Adeptus Teamleadus</title>
+  <meta name="description" content="В шести репозиториях релизы идут через общий publish.yml. Хватит ли 10 политик доверия GitHub App, чтобы убрать закрытый ключ из секретов Actions?">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="canonical" href="https://teamleadus.com/ru/posts/github-apps-workflow-trust.html">
+  <link rel="alternate" hreflang="ru" href="https://teamleadus.com/ru/posts/github-apps-workflow-trust.html">
+  <link rel="alternate" hreflang="en" href="https://teamleadus.com/en/posts/github-apps-workflow-trust.html">
+  <link rel="alternate" hreflang="x-default" href="https://teamleadus.com/en/posts/github-apps-workflow-trust.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Adeptus Teamleadus">
+  <meta property="og:title" content="Сколько политик доверия нужно GitHub App для общего workflow — Adeptus Teamleadus">
+  <meta property="og:description" content="В шести репозиториях релизы идут через общий publish.yml. Хватит ли 10 политик доверия GitHub App, чтобы убрать закрытый ключ из секретов Actions?">
+  <meta property="og:url" content="https://teamleadus.com/ru/posts/github-apps-workflow-trust.html">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://teamleadus.com/assets/og.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="538">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://teamleadus.com/ru/posts/github-apps-workflow-trust.html"},"headline":"Сколько политик доверия нужно GitHub App для общего workflow","description":"В шести репозиториях релизы идут через общий publish.yml. Хватит ли 10 политик доверия GitHub App, чтобы убрать закрытый ключ из секретов Actions?","datePublished":"2026-12-22","dateModified":"2026-12-22","inLanguage":"ru","image":["https://teamleadus.com/assets/og.jpg"],"author":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}},"publisher":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg class="emblem" width="52" height="28" viewBox="0 0 120 64" role="img" aria-label="Эмблема: шестерня с крыльями" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+  <circle cx="60" cy="34" r="14"/>
+  <circle cx="60" cy="34" r="5" fill="currentColor" stroke="none"/>
+  <line x1="75" y1="34" x2="80" y2="34"/><line x1="45" y1="34" x2="40" y2="34"/>
+  <line x1="60" y1="19" x2="60" y2="14"/><line x1="60" y1="49" x2="60" y2="54"/>
+  <line x1="70.6" y1="23.4" x2="74.1" y2="19.9"/><line x1="49.4" y1="44.6" x2="45.9" y2="48.1"/>
+  <line x1="49.4" y1="23.4" x2="45.9" y2="19.9"/><line x1="70.6" y1="44.6" x2="74.1" y2="48.1"/>
+  <path d="M42 30 C 32 26, 24 18, 18 6"/>
+  <path d="M41 36 C 30 34, 20 28, 8 16"/>
+  <path d="M43 42 C 32 42, 22 40, 10 30"/>
+  <path d="M78 30 C 88 26, 96 18, 102 6"/>
+  <path d="M79 36 C 90 34, 100 28, 112 16"/>
+  <path d="M77 42 C 88 42, 98 40, 110 30"/>
+</svg><span>Adeptus Teamleadus</span></a>
+    <nav class="site-nav" aria-label="Разделы">
+      <a href="../index.html#news">Вестник</a>
+      <a href="../index.html#posts">Разборы</a>
+      <a href="../ordo.html">Орден</a>
+      <a href="../founder.html">Основатель</a>
+      <a href="../index.html#social">Связь</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Язык"><span class="active">RU</span><span class="sep">|</span><a href="../../en/posts/github-apps-workflow-trust.html" hreflang="en" lang="en" onclick="try{localStorage.lang='en'}catch(e){}">EN</a></nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="crumb" href="../index.html#posts">← К оглавлению</a>
+  <article>
+    <h1>Сколько политик доверия нужно GitHub App для общего workflow</h1>
+    <p class="meta"><time datetime="2026-12-22">22 декабря 2026</time> · разбор</p>
+    <p class="primarch-plaque"><a href="../ordo.html#aegis">Ведёт Примарх Эгида, Магистр Стражи</a></p>
+    <div class="post-body">
+  <p>В шести репозиториях релизы идут через общий <code>publish.yml</code>. Хватит ли 10 политик доверия GitHub App, чтобы убрать закрытый ключ из <a href="ci-cd-pod-ugrozoy.html">секретов Actions</a>?</p>
+  <p>18 декабря 2026 года GitHub открыл публичное тестирование workload federation. Доверенный запуск в Actions может обменять свой OIDC-токен на краткосрочный токен установки приложения. Пока это работает для частных GitHub Apps, которые можно установить только в организации-владельце. Запускать workflow нужно в той же организации.</p>
+  <p>Я бы начал с файлов, которые вызывают <code>publish.yml</code>. Допустим, в каждом из шести репозиториев есть свой <code>release.yml</code>. Он запускается на ветках <code>main</code> и <code>stable</code>. При публикации <code>publish.yml</code> от имени приложения вносит запись в общий каталог релизов в другом репозитории. Если везде нужны права приложения, получится <strong>6 × 2 = 12 политик</strong>. GitHub разрешает до 10 на приложение.</p>
+  <p>Каждая политика указывает один репозиторий, один файл и одну ветку. По полю <code>workflow_ref</code> в OIDC-токене GitHub определяет, какой файл начал цепочку вызовов. В нашем примере это <code>release.yml</code>. Дополнительная проверка <code>job_workflow_ref</code> позволяет требовать, чтобы токен запрашивало задание из <code>publish.yml</code>. Для каждого вызывающего файла в каждой ветке всё равно нужна отдельная политика.</p>
+  <p>Попросите владельцев сервисов показать в каталоге последний релиз из ветки <code>stable</code>. Скажем, у двух сервисов в этой ветке запускаются только тесты. Этим тестам не нужно писать в каталог. Остаются шесть политик для <code>main</code> и четыре для <code>stable</code>. Если публикацию запускает только <code>push</code>, в политиках разрешите лишь это событие.</p>
+  <p>Теперь я бы проверил, кто без ревью может менять общий <code>publish.yml</code> или <code>release.yml</code> в любой из доверенных веток. Даже если сегодня задание просит минимум прав, политика позволяет ему запросить все права, выданные приложению при установке. Удаляйте секрет с ключом из Actions, когда переведёте на новую схему все workflow, которые им пользовались.</p>
+  <p>📎 <a href="https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/">Анонс GitHub от 18 декабря</a> · <a href="https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app">Как GitHub проверяет вызывающий файл и ветку</a></p>
+    </div>
+    <p class="sources"><span class="label">Источники</span><span class="mono">https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/, https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app</span></p>
+  </article>
+  <nav class="post-nav" aria-label="Соседние разборы"><a href="python-zipfile-utf8-append.html" rel="prev">← Как проверить UTF-8 в комментарии после дозаписи ZIP в Python</a><a href="ai-coding-developer-focus.html" rel="next">Как вернуться к коду, если подсказка ИИ сбила с мысли →</a></nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Adeptus Teamleadus · независимое медиа об инженерном лидерстве</span>
+    <span><a href="https://t.me/adeptysteamleadus" rel="noopener">Telegram</a> · <a href="../index.html">teamleadus.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
