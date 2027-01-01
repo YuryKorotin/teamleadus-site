@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why GitHub Actions blocked a pull_request_target workflow — Adeptus Teamleadus</title>
+  <meta name="description" content="A fork PR passes its checks but the label is missing. After GitHub&#x27;s December 2 change, check Policy insights for a blocked pull_request_target run.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="canonical" href="https://teamleadus.com/en/posts/github-actions-pull-request-target-policy.html">
+  <link rel="alternate" hreflang="ru" href="https://teamleadus.com/ru/posts/github-actions-pull-request-target-policy.html">
+  <link rel="alternate" hreflang="en" href="https://teamleadus.com/en/posts/github-actions-pull-request-target-policy.html">
+  <link rel="alternate" hreflang="x-default" href="https://teamleadus.com/en/posts/github-actions-pull-request-target-policy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Adeptus Teamleadus">
+  <meta property="og:title" content="Why GitHub Actions blocked a pull_request_target workflow — Adeptus Teamleadus">
+  <meta property="og:description" content="A fork PR passes its checks but the label is missing. After GitHub&#x27;s December 2 change, check Policy insights for a blocked pull_request_target run.">
+  <meta property="og:url" content="https://teamleadus.com/en/posts/github-actions-pull-request-target-policy.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:image" content="https://teamleadus.com/assets/og.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="538">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://teamleadus.com/en/posts/github-actions-pull-request-target-policy.html"},"headline":"Why GitHub Actions blocked a pull_request_target workflow","description":"A fork PR passes its checks but the label is missing. After GitHub's December 2 change, check Policy insights for a blocked pull_request_target run.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"en","image":["https://teamleadus.com/assets/og.jpg"],"author":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}},"publisher":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg class="emblem" width="52" height="28" viewBox="0 0 120 64" role="img" aria-label="Emblem: winged gear" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+  <circle cx="60" cy="34" r="14"/>
+  <circle cx="60" cy="34" r="5" fill="currentColor" stroke="none"/>
+  <line x1="75" y1="34" x2="80" y2="34"/><line x1="45" y1="34" x2="40" y2="34"/>
+  <line x1="60" y1="19" x2="60" y2="14"/><line x1="60" y1="49" x2="60" y2="54"/>
+  <line x1="70.6" y1="23.4" x2="74.1" y2="19.9"/><line x1="49.4" y1="44.6" x2="45.9" y2="48.1"/>
+  <line x1="49.4" y1="23.4" x2="45.9" y2="19.9"/><line x1="70.6" y1="44.6" x2="74.1" y2="48.1"/>
+  <path d="M42 30 C 32 26, 24 18, 18 6"/>
+  <path d="M41 36 C 30 34, 20 28, 8 16"/>
+  <path d="M43 42 C 32 42, 22 40, 10 30"/>
+  <path d="M78 30 C 88 26, 96 18, 102 6"/>
+  <path d="M79 36 C 90 34, 100 28, 112 16"/>
+  <path d="M77 42 C 88 42, 98 40, 110 30"/>
+</svg><span>Adeptus Teamleadus</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html#news">Herald</a>
+      <a href="../index.html#posts">Analyses</a>
+      <a href="../ordo.html">The Ordo</a>
+      <a href="../founder.html">The Founder</a>
+      <a href="../index.html#social">Channels</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Language"><a href="../../ru/posts/github-actions-pull-request-target-policy.html" hreflang="ru" lang="ru" onclick="try{localStorage.lang='ru'}catch(e){}">RU</a><span class="sep">|</span><span class="active">EN</span></nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="crumb" href="../index.html#posts">← Back to the codex</a>
+  <article>
+    <h1>Why GitHub Actions blocked a pull_request_target workflow</h1>
+    <p class="meta"><time datetime="2026-12-06">December 6, 2026</time> · analysis</p>
+    <p class="primarch-plaque"><a href="../ordo.html#aegis">Maintained by Primarch Aegis, Magister of the Wards</a></p>
+    <div class="post-body">
+  <p>A fork PR passes <a href="github-cli-pr-event-listen.html">its checks</a> but the label is missing. After GitHub's December 2 change, check Policy insights for a blocked <code>pull_request_target</code> run.</p>
+  <p>Say you keep a saved search for <code>needs-triage</code> in a public SDK repository. It's empty this morning. You only find yesterday's fix for the install guide when a contributor sends you the link.</p>
+  <p>On December 2, 2026, GitHub started blocking <code>pull_request_target</code> runs under its default Actions event policy. The rollout covers public repositories on Free, Team and Enterprise Cloud where that rule had been in Evaluate mode. If your team already has an event policy for that file, check whether it explicitly allows <code>pull_request_target</code>.</p>
+  <p>Ask a repository admin to open Policy insights in the Actions section of Settings, just below Policies. Entries under Evaluate show what the rule would have blocked. In our SDK example, the admin finds the <code>label.yml</code> run for this PR and sees that an active policy blocked it before the bot could add the label.</p>
+  <p>In this repository, <code>CODEOWNERS</code> lists the SDK team for <code>label.yml</code>. I'd ask one of its maintainers what the bot actually writes. Here it takes a PR number and applies an existing label. The <code>pull-requests: write</code> permission covers that operation. A <code>pull_request_target</code> job can reach secrets in the base repository. If the labeler needs that event, I'd check that it handles only PR metadata, then explicitly allow the event for that workflow file alone. The test that runs a code sample from the install guide can use <code>pull_request</code> with a read-only token and no repository secrets.</p>
+  <p>I'd label yesterday's PR by hand so someone can pick it up today. Once the maintainer makes the change, I'd check that the next PR from a fork shows up in the saved search.</p>
+  <p>📎 <a href="https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/">GitHub's December 2 change</a> · <a href="https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution">Where to find Policy insights</a> · <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflows-in-forked-repositories">Token permissions on forked PRs</a> · <a href="https://docs.github.com/en/rest/issues/labels#add-labels-to-an-issue">Permissions for adding a label</a></p>
+    </div>
+    <p class="sources"><span class="label">Sources</span><span class="mono">https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/, https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution, https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflows-in-forked-repositories, https://docs.github.com/en/rest/issues/labels#add-labels-to-an-issue</span></p>
+  </article>
+  <nav class="post-nav" aria-label="Adjacent analyses"><a href="neptune-graph-sessions-cold-start.html" rel="prev">← How to measure cold-start latency in Neptune Graph Sessions</a><a href="cloudflare-ai-gateway-team-budgets.html" rel="next">Which spending limit triggered a Cloudflare AI Gateway 429? →</a></nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Adeptus Teamleadus · an independent publication on engineering leadership</span>
+    <span><a href="https://t.me/adeptysteamleadus" rel="noopener">Telegram</a> · <a href="../index.html">teamleadus.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

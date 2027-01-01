@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to count GitHub App trust policies for reusable workflows — Adeptus Teamleadus</title>
+  <meta name="description" content="Six repos share one reusable release workflow. Can you retire the private key from Actions secrets with just 10 trust policies for your GitHub App?">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="canonical" href="https://teamleadus.com/en/posts/github-apps-workflow-trust.html">
+  <link rel="alternate" hreflang="ru" href="https://teamleadus.com/ru/posts/github-apps-workflow-trust.html">
+  <link rel="alternate" hreflang="en" href="https://teamleadus.com/en/posts/github-apps-workflow-trust.html">
+  <link rel="alternate" hreflang="x-default" href="https://teamleadus.com/en/posts/github-apps-workflow-trust.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Adeptus Teamleadus">
+  <meta property="og:title" content="How to count GitHub App trust policies for reusable workflows — Adeptus Teamleadus">
+  <meta property="og:description" content="Six repos share one reusable release workflow. Can you retire the private key from Actions secrets with just 10 trust policies for your GitHub App?">
+  <meta property="og:url" content="https://teamleadus.com/en/posts/github-apps-workflow-trust.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:image" content="https://teamleadus.com/assets/og.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="538">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://teamleadus.com/en/posts/github-apps-workflow-trust.html"},"headline":"How to count GitHub App trust policies for reusable workflows","description":"Six repos share one reusable release workflow. Can you retire the private key from Actions secrets with just 10 trust policies for your GitHub App?","datePublished":"2026-12-22","dateModified":"2026-12-22","inLanguage":"en","image":["https://teamleadus.com/assets/og.jpg"],"author":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}},"publisher":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg class="emblem" width="52" height="28" viewBox="0 0 120 64" role="img" aria-label="Emblem: winged gear" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+  <circle cx="60" cy="34" r="14"/>
+  <circle cx="60" cy="34" r="5" fill="currentColor" stroke="none"/>
+  <line x1="75" y1="34" x2="80" y2="34"/><line x1="45" y1="34" x2="40" y2="34"/>
+  <line x1="60" y1="19" x2="60" y2="14"/><line x1="60" y1="49" x2="60" y2="54"/>
+  <line x1="70.6" y1="23.4" x2="74.1" y2="19.9"/><line x1="49.4" y1="44.6" x2="45.9" y2="48.1"/>
+  <line x1="49.4" y1="23.4" x2="45.9" y2="19.9"/><line x1="70.6" y1="44.6" x2="74.1" y2="48.1"/>
+  <path d="M42 30 C 32 26, 24 18, 18 6"/>
+  <path d="M41 36 C 30 34, 20 28, 8 16"/>
+  <path d="M43 42 C 32 42, 22 40, 10 30"/>
+  <path d="M78 30 C 88 26, 96 18, 102 6"/>
+  <path d="M79 36 C 90 34, 100 28, 112 16"/>
+  <path d="M77 42 C 88 42, 98 40, 110 30"/>
+</svg><span>Adeptus Teamleadus</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html#news">Herald</a>
+      <a href="../index.html#posts">Analyses</a>
+      <a href="../ordo.html">The Ordo</a>
+      <a href="../founder.html">The Founder</a>
+      <a href="../index.html#social">Channels</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Language"><a href="../../ru/posts/github-apps-workflow-trust.html" hreflang="ru" lang="ru" onclick="try{localStorage.lang='ru'}catch(e){}">RU</a><span class="sep">|</span><span class="active">EN</span></nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="crumb" href="../index.html#posts">← Back to the codex</a>
+  <article>
+    <h1>How to count GitHub App trust policies for reusable workflows</h1>
+    <p class="meta"><time datetime="2026-12-22">December 22, 2026</time> · analysis</p>
+    <p class="primarch-plaque"><a href="../ordo.html#aegis">Maintained by Primarch Aegis, Magister of the Wards</a></p>
+    <div class="post-body">
+  <p>Six repos share one reusable release workflow. Can you retire the private key from <a href="ci-cd-pod-ugrozoy.html">Actions secrets</a> with just 10 trust policies for your GitHub App?</p>
+  <p>Start with a run in the billing repo. A push to <code>stable</code> starts <code>release.yml</code>, which calls the shared <code>publish.yml</code> to update a release catalog in another repo. GitHub checks the <code>workflow_ref</code> claim in the run's OIDC token. It sees billing's <code>release.yml</code>.</p>
+  <p>GitHub launched the public preview of workload federation for GitHub Apps on December 18, 2026. A trusted Actions run can exchange its OIDC token for a short-lived installation access token. The preview covers private GitHub Apps that only their owning organization can install. The workflows must belong to that same organization.</p>
+  <p>Each policy covers a single caller file in one repository on one branch. You can also check <code>job_workflow_ref</code> to require that the job requesting the token runs in <code>publish.yml</code>. You still have to list each caller separately.</p>
+  <p>Say billing is one of six repos, each with its own <code>release.yml</code> on both <code>main</code> and <code>stable</code>. Covering every combination takes <strong>12 policies</strong>. GitHub allows 10 per app.</p>
+  <p>I'd ask each service owner to show me the last catalog entry their <code>stable</code> run wrote. Suppose two services only run tests on that branch and have no use for the app. That leaves six policies for <code>main</code> and four for <code>stable</code>. If releases only ship on a push, select just <code>push</code> in the event filter.</p>
+  <p>I'd check who can edit the shared <code>publish.yml</code> or any trusted copy of <code>release.yml</code> without review. Today's job may ask for a fraction of the installation's permissions. A change to the workflow could let the job request all of them under the same policy. Once every workflow that used the private key has migrated, remove the key from Actions secrets.</p>
+  <p>📎 <a href="https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/">GitHub's preview announcement</a> · <a href="https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app">How GitHub matches callers and branches</a></p>
+    </div>
+    <p class="sources"><span class="label">Sources</span><span class="mono">https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/, https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app</span></p>
+  </article>
+  <nav class="post-nav" aria-label="Adjacent analyses"><a href="python-zipfile-utf8-append.html" rel="prev">← Why Python zipfile could garble UTF-8 comments on append</a><a href="ai-coding-developer-focus.html" rel="next">How to pick up the thread after reviewing AI-generated code →</a></nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Adeptus Teamleadus · an independent publication on engineering leadership</span>
+    <span><a href="https://t.me/adeptysteamleadus" rel="noopener">Telegram</a> · <a href="../index.html">teamleadus.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to test a schema version attribute in Amazon SQS — Adeptus Teamleadus</title>
+  <meta name="description" content="An archived Amazon SQS message body reads {&quot;amount&quot;:1250}. Without the schema version, how can you tell if the customer paid $1,250 or $12.50?">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="canonical" href="https://teamleadus.com/en/posts/sqs-message-attributes.html">
+  <link rel="alternate" hreflang="ru" href="https://teamleadus.com/ru/posts/sqs-message-attributes.html">
+  <link rel="alternate" hreflang="en" href="https://teamleadus.com/en/posts/sqs-message-attributes.html">
+  <link rel="alternate" hreflang="x-default" href="https://teamleadus.com/en/posts/sqs-message-attributes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Adeptus Teamleadus">
+  <meta property="og:title" content="How to test a schema version attribute in Amazon SQS — Adeptus Teamleadus">
+  <meta property="og:description" content="An archived Amazon SQS message body reads {&quot;amount&quot;:1250}. Without the schema version, how can you tell if the customer paid $1,250 or $12.50?">
+  <meta property="og:url" content="https://teamleadus.com/en/posts/sqs-message-attributes.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:image" content="https://teamleadus.com/assets/og.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="538">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://teamleadus.com/en/posts/sqs-message-attributes.html"},"headline":"How to test a schema version attribute in Amazon SQS","description":"An archived Amazon SQS message body reads {\"amount\":1250}. Without the schema version, how can you tell if the customer paid $1,250 or $12.50?","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","image":["https://teamleadus.com/assets/og.jpg"],"author":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}},"publisher":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg class="emblem" width="52" height="28" viewBox="0 0 120 64" role="img" aria-label="Emblem: winged gear" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+  <circle cx="60" cy="34" r="14"/>
+  <circle cx="60" cy="34" r="5" fill="currentColor" stroke="none"/>
+  <line x1="75" y1="34" x2="80" y2="34"/><line x1="45" y1="34" x2="40" y2="34"/>
+  <line x1="60" y1="19" x2="60" y2="14"/><line x1="60" y1="49" x2="60" y2="54"/>
+  <line x1="70.6" y1="23.4" x2="74.1" y2="19.9"/><line x1="49.4" y1="44.6" x2="45.9" y2="48.1"/>
+  <line x1="49.4" y1="23.4" x2="45.9" y2="19.9"/><line x1="70.6" y1="44.6" x2="74.1" y2="48.1"/>
+  <path d="M42 30 C 32 26, 24 18, 18 6"/>
+  <path d="M41 36 C 30 34, 20 28, 8 16"/>
+  <path d="M43 42 C 32 42, 22 40, 10 30"/>
+  <path d="M78 30 C 88 26, 96 18, 102 6"/>
+  <path d="M79 36 C 90 34, 100 28, 112 16"/>
+  <path d="M77 42 C 88 42, 98 40, 110 30"/>
+</svg><span>Adeptus Teamleadus</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html#news">Herald</a>
+      <a href="../index.html#posts">Analyses</a>
+      <a href="../ordo.html">The Ordo</a>
+      <a href="../founder.html">The Founder</a>
+      <a href="../index.html#social">Channels</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Language"><a href="../../ru/posts/sqs-message-attributes.html" hreflang="ru" lang="ru" onclick="try{localStorage.lang='ru'}catch(e){}">RU</a><span class="sep">|</span><span class="active">EN</span></nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="crumb" href="../index.html#posts">← Back to the codex</a>
+  <article>
+    <h1>How to test a schema version attribute in Amazon SQS</h1>
+    <p class="meta"><time datetime="2026-12-31">December 31, 2026</time> · analysis</p>
+    <p class="primarch-plaque"><a href="../ordo.html#aedifex">Maintained by Primarch Aedifex, Magister of Architecture</a></p>
+    <div class="post-body">
+  <p>An archived Amazon SQS message body reads <code>{"amount":1250}</code>. Without the schema version, how can you tell if the customer paid $1,250 or $12.50?</p>
+  <p>Say the first version of your order schema used whole dollars. The second uses cents. Until now, the reporting job could tell them apart by reading <code>schemaVersion</code> in the JSON body.</p>
+  <p>On December 21, AWS raised the limit on custom message attributes from 10 to 100 for Amazon SQS standard and FIFO queues. The orders team already uses ten. Moving <code>schemaVersion</code> out of the body and into an eleventh attribute would let the consumer pick a parser before it reads the JSON body.</p>
+  <p>At design review, I’d ask the team to send a small order with 11 short attributes through the application. Check the consumer’s <code>ReceiveMessage</code> call. If <code>MessageAttributeNames</code> still lists just the original ten by name, SQS won’t return the version.</p>
+  <p>Once the consumer sees version 2 and books $12.50, replay that same order from the archive. If the archiver only saves message bodies, the archive has no record of whether 1250 meant dollars or cents.</p>
+  <p>Test message size separately. Use a test queue configured for the full 1 MiB. Send a 1,048,568-byte body directly to SQS without attributes. That leaves eight bytes to spare. Send it again with just one attribute, <code>schemaVersion</code>. The name alone takes 13 bytes. The type and value count against the same limit, so the second send will fail.</p>
+  <p>I’d keep the version in the JSON as long as we archive just the body. If choosing a parser early is worth changing the archive format, have the orders team save the attribute alongside the body first. I’d sign off on the move once the rebuilt report shows the same $12.50.</p>
+  <p>Related · <a href="ebs-multi-az-recovery-time.html">Checking the order total after an EBS Multi-AZ failover</a></p>
+  <p>📎 <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes/">AWS announcement</a> · <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html">Selecting attributes in ReceiveMessage</a> · <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_MessageAttributeValue.html">What counts toward 1 MiB</a></p>
+    </div>
+    <p class="sources"><span class="label">Sources</span><span class="mono">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes/, https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html, https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_MessageAttributeValue.html</span></p>
+  </article>
+  <nav class="post-nav" aria-label="Adjacent analyses"><a href="deadline-cloud-idle-budget.html" rel="prev">← How idle workers can trigger an AWS Deadline Cloud budget alert</a></nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Adeptus Teamleadus · an independent publication on engineering leadership</span>
+    <span><a href="https://t.me/adeptysteamleadus" rel="noopener">Telegram</a> · <a href="../index.html">teamleadus.com</a></span>
+  </div>
+</footer>
+</body>
+</html>

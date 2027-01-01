@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How idle workers can trigger an AWS Deadline Cloud budget alert — Adeptus Teamleadus</title>
+  <meta name="description" content="Say two shifts each deliver 100 frames in 40 worker-hours of rendering. Only the second shift gets a budget alert from AWS Deadline Cloud.">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="canonical" href="https://teamleadus.com/en/posts/deadline-cloud-idle-budget.html">
+  <link rel="alternate" hreflang="ru" href="https://teamleadus.com/ru/posts/deadline-cloud-idle-budget.html">
+  <link rel="alternate" hreflang="en" href="https://teamleadus.com/en/posts/deadline-cloud-idle-budget.html">
+  <link rel="alternate" hreflang="x-default" href="https://teamleadus.com/en/posts/deadline-cloud-idle-budget.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Adeptus Teamleadus">
+  <meta property="og:title" content="How idle workers can trigger an AWS Deadline Cloud budget alert — Adeptus Teamleadus">
+  <meta property="og:description" content="Say two shifts each deliver 100 frames in 40 worker-hours of rendering. Only the second shift gets a budget alert from AWS Deadline Cloud.">
+  <meta property="og:url" content="https://teamleadus.com/en/posts/deadline-cloud-idle-budget.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:image" content="https://teamleadus.com/assets/og.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="538">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://teamleadus.com/en/posts/deadline-cloud-idle-budget.html"},"headline":"How idle workers can trigger an AWS Deadline Cloud budget alert","description":"Say two shifts each deliver 100 frames in 40 worker-hours of rendering. Only the second shift gets a budget alert from AWS Deadline Cloud.","datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"en","image":["https://teamleadus.com/assets/og.jpg"],"author":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}},"publisher":{"@type":"Organization","name":"Adeptus Teamleadus","url":"https://teamleadus.com/","logo":{"@type":"ImageObject","url":"https://teamleadus.com/assets/og.jpg"}}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg class="emblem" width="52" height="28" viewBox="0 0 120 64" role="img" aria-label="Emblem: winged gear" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+  <circle cx="60" cy="34" r="14"/>
+  <circle cx="60" cy="34" r="5" fill="currentColor" stroke="none"/>
+  <line x1="75" y1="34" x2="80" y2="34"/><line x1="45" y1="34" x2="40" y2="34"/>
+  <line x1="60" y1="19" x2="60" y2="14"/><line x1="60" y1="49" x2="60" y2="54"/>
+  <line x1="70.6" y1="23.4" x2="74.1" y2="19.9"/><line x1="49.4" y1="44.6" x2="45.9" y2="48.1"/>
+  <line x1="49.4" y1="23.4" x2="45.9" y2="19.9"/><line x1="70.6" y1="44.6" x2="74.1" y2="48.1"/>
+  <path d="M42 30 C 32 26, 24 18, 18 6"/>
+  <path d="M41 36 C 30 34, 20 28, 8 16"/>
+  <path d="M43 42 C 32 42, 22 40, 10 30"/>
+  <path d="M78 30 C 88 26, 96 18, 102 6"/>
+  <path d="M79 36 C 90 34, 100 28, 112 16"/>
+  <path d="M77 42 C 88 42, 98 40, 110 30"/>
+</svg><span>Adeptus Teamleadus</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html#news">Herald</a>
+      <a href="../index.html#posts">Analyses</a>
+      <a href="../ordo.html">The Ordo</a>
+      <a href="../founder.html">The Founder</a>
+      <a href="../index.html#social">Channels</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Language"><a href="../../ru/posts/deadline-cloud-idle-budget.html" hreflang="ru" lang="ru" onclick="try{localStorage.lang='ru'}catch(e){}">RU</a><span class="sep">|</span><span class="active">EN</span></nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="crumb" href="../index.html#posts">← Back to the codex</a>
+  <article>
+    <h1>How idle workers can trigger an AWS Deadline Cloud budget alert</h1>
+    <p class="meta"><time datetime="2026-12-29">December 29, 2026</time> · analysis</p>
+    <p class="primarch-plaque"><a href="../ordo.html#providus">Maintained by Primarch Providus, Magister of Strategy</a></p>
+    <div class="post-body">
+  <p>Say two shifts each deliver 100 frames in 40 worker-hours of rendering. Only the second shift gets a budget alert from AWS Deadline Cloud. Would you ask the producer for more money?</p>
+  <p>On December 21, AWS announced a change to the way Budget Manager tracks compute costs. It used to count only time spent in active job sessions. Now worker startup and shutdown count toward the alert threshold, as do the gaps between sessions. Deadline Cloud values an idle hour at the same rate as an hour of compute on that worker.</p>
+  <p>Suppose each shift starts $100 below the alert threshold. For simplicity, count compute alone and assume a rate of $2 per worker-hour. Either shift would have come in at $80 under the old calculation, with $20 to spare.</p>
+  <p>Across the first shift, workers log two idle hours in total. That puts the estimate at $84, still $16 shy of an alert. On the second shift, twelve idle hours bring the estimate to $104, or $4 over the threshold. The AWS bill can differ from the estimate. It reflects how long each worker stays connected.</p>
+  <p>Before asking for a bigger budget, I'd select one fleet in Usage Explorer and group by usage type to compare idle costs across shifts. Watch out for shared fleets. In the queue breakdown, each queue shows the fleet's entire idle cost. Adding those rows would count the same hours more than once.</p>
+  <p>Suppose the second shift kept workers ready for last-minute fixes. We delivered the revised frame two minutes before the client review. If the logs show it usually takes five minutes to bring workers online, waiting for them would have put us three minutes late. Keeping those workers ready cost us ten more idle hours than on the first shift. I'd ask the producer to budget that extra $20 for each shift with a client review.</p>
+  <p>Related · <a href="neptune-graph-sessions-cold-start.html">How long does the first Neptune query take after an idle period?</a></p>
+  <p>📎 <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/">AWS announcement, December 21</a> · <a href="https://docs.aws.amazon.com/deadline-cloud/latest/userguide/using-usage-explorer.html">How Deadline Cloud estimates costs</a></p>
+    </div>
+    <p class="sources"><span class="label">Sources</span><span class="mono">https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/, https://docs.aws.amazon.com/deadline-cloud/latest/userguide/using-usage-explorer.html</span></p>
+  </article>
+  <nav class="post-nav" aria-label="Adjacent analyses"><a href="ai-coding-developer-focus.html" rel="prev">← How to pick up the thread after reviewing AI-generated code</a><a href="sqs-message-attributes.html" rel="next">How to test a schema version attribute in Amazon SQS →</a></nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Adeptus Teamleadus · an independent publication on engineering leadership</span>
+    <span><a href="https://t.me/adeptysteamleadus" rel="noopener">Telegram</a> · <a href="../index.html">teamleadus.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
